@@ -1,0 +1,78 @@
+==================
+procedure annotations and signatures
+==================
+@inline
+@locals(4)
+@callconv("fast")
+@flags(read = "only", mode = 2, root = [1, 2, 3, 4])
+pub proc "wallet::transfer"(lhs: felt, rhs: ptr<felt>) -> (out: felt, word)
+  exec.$kernel::accounts
+end
+---
+
+(source_file
+  (procedure
+    (annotation
+      (identifier))
+    (annotation
+      (identifier)
+      (annotation_arguments
+        (meta_expr_list
+          (integer
+            (decimal)))))
+    (annotation
+      (identifier)
+      (annotation_arguments
+        (meta_expr_list
+          (quoted_ident))))
+    (annotation
+      (identifier)
+      (annotation_arguments
+        (meta_key_value_list
+          (meta_key_value
+            (identifier)
+            (quoted_ident))
+          (meta_key_value
+            (identifier)
+            (integer
+              (decimal)))
+          (meta_key_value
+            (identifier)
+            (word_value
+              (word
+                (felt
+                  (integer
+                    (decimal)))
+                (felt
+                  (integer
+                    (decimal)))
+                (felt
+                  (integer
+                    (decimal)))
+                (felt
+                  (integer
+                    (decimal)))))))))
+    (visibility)
+    (procedure_name
+      (quoted_ident))
+    (function_type
+      (function_param
+        (identifier)
+        (primitive_type))
+      (function_param
+        (identifier)
+        (pointer_type
+          (primitive_type)))
+      (function_results
+        (function_result_list
+          (function_result
+            (identifier)
+            (primitive_type))
+          (function_result
+            (primitive_type)))))
+    (block
+      (invoke
+        (path
+          (relative_path
+            (identifier)
+            (identifier)))))))

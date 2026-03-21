@@ -1,0 +1,63 @@
+==================
+type declarations
+==================
+pub type FeltWord = word
+type HeapPtr = ptr<felt, addrspace(byte)>
+type Matrix = [felt; 4]
+type Layout = struct @align(16) { head: felt, tail: word, }
+enum Mode: u8 { READ = 1, WRITE, EXECUTE = READ + 2, }
+---
+
+(source_file
+  (type_alias
+    (visibility)
+    (identifier)
+    (primitive_type))
+  (type_alias
+    (identifier)
+    (pointer_type
+      (primitive_type)
+      (address_space)))
+  (type_alias
+    (identifier)
+    (array_type
+      (primitive_type)
+      (decimal)))
+  (type_alias
+    (identifier)
+    (struct_type
+      (annotation
+        (identifier)
+        (annotation_arguments
+          (meta_expr_list
+            (integer
+              (decimal)))))
+      (struct_field
+        (identifier)
+        (primitive_type))
+      (struct_field
+        (identifier)
+        (primitive_type))))
+  (enum_declaration
+    (identifier)
+    (int_type)
+    (enum_variant
+      (const_ident)
+      (const_arithmetic_expr
+        (numeric_const_term
+          (integer
+            (decimal)))))
+    (enum_variant
+      (const_ident))
+    (enum_variant
+      (const_ident)
+      (const_arithmetic_expr
+        (const_arithmetic_expr
+          (numeric_const_term
+            (const_path
+              (relative_const_path
+                (const_ident)))))
+        (const_arithmetic_expr100
+          (numeric_const_term
+            (integer
+              (decimal))))))))

@@ -1,0 +1,28 @@
+==================
+deprecated word ops
+==================
+proc deprecated_ops
+  mem_loadw.1
+  mem_storew.2
+  loc_loadw.0
+  loc_storew.1
+end
+---
+
+(source_file
+  (procedure
+    (procedure_name
+      (identifier))
+    (block
+      (u32_immediate_instruction
+        (u32_immediate
+          (decimal)))
+      (u32_immediate_instruction
+        (u32_immediate
+          (decimal)))
+      (local_instruction
+        (u16_immediate
+          (decimal)))
+      (local_instruction
+        (u16_immediate
+          (decimal))))))

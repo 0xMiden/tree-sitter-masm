@@ -6,11 +6,13 @@
       "camelcase": "MASM",
       "title": "Miden Assembly",
       "scope": "source.masm",
-      "file-types": ["masm"],
-      "injection-regex": "^masm$",
-      "class-name": "TreeSitterMasm",
+      "file-types": [
+        "masm"
+      ],
       "highlights": "queries/highlights.scm",
-      "locals": "queries/locals.scm"
+      "locals": "queries/locals.scm",
+      "injection-regex": "^masm$",
+      "class-name": "TreeSitterMasm"
     }
   ],
   "metadata": {
@@ -29,6 +31,7 @@
   "bindings": {
     "c": true,
     "go": true,
+    "java": false,
     "node": true,
     "python": true,
     "rust": true,

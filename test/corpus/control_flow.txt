@@ -1,0 +1,51 @@
+==================
+control flow
+==================
+proc flow_test
+  if.true
+    while.true
+      repeat.3
+        call.loop_body
+      end
+    end
+  else
+    if.false
+      exec.unused
+    else
+      procref."quoted::path"
+    end
+  end
+end
+---
+
+(source_file
+  (procedure
+    (procedure_name
+      (identifier))
+    (block
+      (if
+        (condition)
+        (block
+          (while
+            (block
+              (repeat
+                (u32_immediate
+                  (decimal))
+                (block
+                  (invoke
+                    (path
+                      (relative_path
+                        (identifier)))))))))
+        (block
+          (if
+            (condition)
+            (block
+              (invoke
+                (path
+                  (relative_path
+                    (identifier)))))
+            (block
+              (invoke
+                (path
+                  (relative_path
+                    (quoted_ident)))))))))))

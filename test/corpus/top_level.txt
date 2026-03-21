@@ -1,0 +1,97 @@
+==================
+top level forms
+==================
+#! Module docs
+#! stay grouped
+
+pub use account::wallet::core
+use ::std::math::U64 -> "u64_math"
+
+pub const FEE = 32
+const EVENT_ID = event("wallet::transfer")
+const OFFSET = FEE + 0x10 // 2
+adv_map MAP_KEY([1, 2, 3, 4]) = [1, 0x02]
+
+begin
+  exec.account::wallet
+end
+---
+
+(source_file
+  (doc_comment
+    (doc_comment_line)
+    (doc_comment_line))
+  (import
+    (visibility)
+    (path
+      (relative_path
+        (identifier)
+        (identifier)
+        (identifier))))
+  (import
+    (const_path
+      (absolute_const_path
+        (identifier)
+        (identifier)
+        (const_ident)))
+    (import_alias
+      (quoted_ident)))
+  (constant
+    (visibility)
+    (const_ident)
+    (const_expr
+      (const_term
+        (integer
+          (decimal)))))
+  (constant
+    (const_ident)
+    (const_expr
+      (const_term
+        (const_hash_expr
+          (quoted_ident)))))
+  (constant
+    (const_ident)
+    (const_expr
+      (const_expr
+        (const_term
+          (const_path
+            (relative_const_path
+              (const_ident)))))
+      (const_expr100
+        (const_expr100
+          (const_term
+            (integer
+              (hex))))
+        (const_term
+          (integer
+            (decimal))))))
+  (advice_map
+    (const_ident)
+    (advice_map_key
+      (word_value
+        (word
+          (felt
+            (integer
+              (decimal)))
+          (felt
+            (integer
+              (decimal)))
+          (felt
+            (integer
+              (decimal)))
+          (felt
+            (integer
+              (decimal))))))
+    (felt
+      (integer
+        (decimal)))
+    (felt
+      (integer
+        (hex))))
+  (entrypoint
+    (block
+      (invoke
+        (path
+          (relative_path
+            (identifier)
+            (identifier)))))))

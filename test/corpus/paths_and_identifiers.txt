@@ -1,0 +1,67 @@
+==================
+paths and identifiers
+==================
+use add::felt::word
+use "quoted"::"path" -> alias_name
+
+const BASE = 4
+const NEXT = add::VALUE + BASE
+
+proc MixedCase
+  exec.add::word::hash
+  call."keyword::path"
+  syscall.0x0000000000000001000000000000000200000000000000030000000000000004
+end
+---
+
+(source_file
+  (import
+    (path
+      (relative_path
+        (identifier)
+        (identifier)
+        (identifier))))
+  (import
+    (path
+      (relative_path
+        (quoted_ident)
+        (quoted_ident)))
+    (import_alias
+      (identifier)))
+  (constant
+    (const_ident)
+    (const_expr
+      (const_term
+        (integer
+          (decimal)))))
+  (constant
+    (const_ident)
+    (const_expr
+      (const_expr
+        (const_term
+          (const_path
+            (relative_const_path
+              (identifier)
+              (const_ident)))))
+      (const_expr100
+        (const_term
+          (const_path
+            (relative_const_path
+              (const_ident)))))))
+  (procedure
+    (procedure_name
+      (identifier))
+    (block
+      (invoke
+        (path
+          (relative_path
+            (identifier)
+            (identifier)
+            (identifier))))
+      (invoke
+        (path
+          (relative_path
+            (quoted_ident))))
+      (invoke
+        (mast_root
+          (hex_word))))))
