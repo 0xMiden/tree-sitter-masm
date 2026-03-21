@@ -16,7 +16,9 @@ include = [
   "bindings/rust/*",
   "grammar.js",
   "queries/*",
-  "src/*",
+  "src/*.json",
+  "src/*.c",
+  "src/tree_sitter",
   "tree-sitter.json",
   "/LICENSE",
 ]
