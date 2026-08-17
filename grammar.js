@@ -626,12 +626,9 @@ export default grammar({
         "if",
         ".",
         field("condition", $.condition),
-        choice(
-          seq("else", field("else_body", $.block)),
-          seq(
-            field("then_body", $.block),
-            optional(seq("else", field("else_body", optional($.block)))),
-          ),
+        field("then_body", $.block),
+        optional(
+          seq("else", field("else_body", optional($.block))),
         ),
         "end",
       ),
